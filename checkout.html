@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout</title>
+</head>
+<body>
+
+<h2>💳 Checkout</h2>
+
+<form onsubmit="placeOrder(event)">
+  <input type="text" placeholder="Full Name" required><br><br>
+  <input type="text" placeholder="Address" required><br><br>
+  <input type="text" placeholder="Card Number" required><br><br>
+  <button type="submit">Place Order</button>
+</form>
+
+<script>
+function placeOrder(e) {
+  e.preventDefault();
+  alert("Order Placed Successfully!");
+  localStorage.removeItem("cart");
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

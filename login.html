@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+</head>
+<body>
+
+<h2>🔐 Login / Signup</h2>
+
+<input type="text" id="user" placeholder="Username"><br><br>
+<input type="password" id="pass" placeholder="Password"><br><br>
+
+<button onclick="login()">Login</button>
+<button onclick="signup()">Signup</button>
+
+<script>
+function signup() {
+  localStorage.setItem("user", document.getElementById("user").value);
+  localStorage.setItem("pass", document.getElementById("pass").value);
+  alert("Signup Successful!");
+}
+
+function login() {
+  let u = localStorage.getItem("user");
+  let p = localStorage.getItem("pass");
+
+  if (
+    document.getElementById("user").value === u &&
+    document.getElementById("pass").value === p
+  ) {
+    alert("Login Successful!");
+    window.location.href = "index.html";
+  } else {
+    alert("Invalid credentials");
+  }
+}
+</script>
+
+</body>
+</html>
